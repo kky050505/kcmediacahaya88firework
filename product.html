@@ -332,14 +332,6 @@
       }
     }
 
-    const overviewEl = document.getElementById("pOverview");
-    overviewEl.innerHTML = "";
-    (item.overview || []).forEach(paragraph => {
-      const p = document.createElement("p");
-      p.textContent = paragraph;
-      overviewEl.appendChild(p);
-    });
-
     const text = `Hi, I would like to order ${item.name || activeKey} (${item.price || ""}).`;
     document.getElementById("pWa").href = `https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(text)}`;
 
