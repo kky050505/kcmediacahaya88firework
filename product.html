@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Product Detail | KC MEDIA HQ</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Inter:wght@400;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css?v=3" />
+  <style>
+    .detail-wrap {
+      max-width: 960px;
+      margin: 40px auto;
+      padding: 0 24px 80px;
+    }
+    .back-link {
+      display: inline-block;
+      margin-bottom: 24px;
+      color: #ffd166;
+      text-decoration: none;
+      font-weight: 600;
+    }
+    .detail-card {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 28px;
+      background: var(--glass);
+      border: 1px solid var(--glass-border);
+      border-radius: 22px;
+      padding: 28px;
+      align-items: center;
+    }
+    .detail-visual {
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      max-height: 420px;
+      overflow: hidden;
+      border-radius: 14px;
+      background: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .detail-visual img,
+    .detail-visual video {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      padding: 12px;
+    }
+    .media-fallback {
+      font-size: 64px;
+      line-height: 1;
+    }
+    .detail-info h1 {
+      font-size: clamp(28px, 4vw, 40px);
+      margin-bottom: 12px;
+      color: #ffffff;
+    }
+    .detail-info p {
+      color: rgba(255, 255, 255, 0.82);
+      line-height: 1.7;
+      margin-bottom: 18px;
+    }
+    .detail-price {
+      font-size: 26px;
+      font-weight: 700;
+      color: #ffd166;
+      margin-bottom: 24px;
+    }
+    .detail-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .wa-order-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 13px 26px;
+      border-radius: 999px;
+      background: #25d366;
+      color: #fff;
+      font-weight: 700;
+      text-decoration: none;
+    }
+    .secondary-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      margin-top: 18px;
+      padding: 13px 22px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      color: #fff;
+      text-decoration: none;
+    }
+    .video-fallback-wrap {
+      margin-top: 14px;
+    }
+    .video-fallback-wrap .secondary-btn {
+      margin-top: 0;
+    }
+    .detail-section {
+      margin-top: 28px;
+      background: var(--glass);
+      border: 1px solid var(--glass-border);
+      border-radius: 22px;
+      padding: 28px;
+    }
+    .detail-section h2 {
+      font-size: 22px;
+      margin-bottom: 16px;
+      color: #ffd166;
+    }
+    .video-box {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      border-radius: 16px;
+      overflow: hidden;
+      background: #000;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+    }
+    .video-box iframe,
+    .video-box video {
+      width: 100%;
+      height: 100%;
+      display: block;
+      border: 0;
+    }
+    .overview-list p {
+      color: rgba(255, 255, 255, 0.85);
+      line-height: 1.85;
+      margin-bottom: 14px;
+      font-size: 15px;
+    }
+    .overview-list p:last-child {
+      margin-bottom: 0;
+    }
+  </style>
+<style>
+  .product-grid .product-img {
+    height: auto !important;
+    aspect-ratio: 4 / 3 !important;
+    padding: 10px !important;
+    background: #ffffff !important;
+  }
+  .product-grid .product-img img {
+    width: 100% !important;
+    height: 100% !important;
+    object-fit: contain !important;
+  }
+</style>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand-mark" href="index.html" aria-label="KC MEDIA">KC MEDIA</a>
+  </header>
+
+  <main class="detail-wrap">
+    <a class="back-link" href="index.html#catalog">← Back to Our Fireworks</a>
+
+    <section class="detail-card">
+      <div class="detail-visual" id="pIcon">
+        <span class="media-fallback" aria-hidden="true">🎆</span>
+      </div>
+      <div class="detail-info">
+        <h1 id="pName">Rainbow Fountain</h1>
+        <p id="pDesc">多色喷泉烟花,适合家庭庆祝。</p>
+        <div class="detail-price" id="pPrice">RM 25</div>
+        <div class="detail-actions">
+          <a class="wa-order-btn" id="pWa" href="#" target="_blank" rel="noopener noreferrer">Order on WhatsApp</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="detail-section" id="videoSection" hidden>
+      <h2>Demo Video</h2>
+      <div class="video-box" id="videoBox"></div>
+      <div class="video-fallback-wrap" id="videoFallbackWrap" hidden>
+        <a class="secondary-btn" id="ytWatchLink" href="#" target="_blank" rel="noopener noreferrer">
+          在 YouTube 观看演示视频
+        </a>
+      </div>
+    </section>
+
+    <section class="detail-section" id="overviewSection">
+      <h2>Product Overview</h2>
+      <div class="overview-list" id="pOverview"></div>
+    </section>
+
+    <section class="detail-section" id="relatedSection">
+      <h2>Other Fireworks</h2>
+      <div class="product-grid" id="relatedGrid"></div>
+      <a class="secondary-btn" href="index.html">Back Home</a>
+    </section>
+  </main>
+
+  <footer class="footer">
+    © KC MEDIA HQ Sabah, Malaysia<br />
+    请遵守当地法规,安全燃放。
+  </footer>
+
+  <script src="product.js"></script>
+  <script>
+    const WA_NUMBER = "60184088889";
+    const FALLBACK_PRODUCTS = {
+      "p001": {
+        icon: "🎆",
+        image: "images/p001.png",
+        video: "videos/p001.mp4",
+        name: "Rainbow Fountain",
+        desc: "多色喷泉烟花,适合家庭庆祝、生日与小型聚会,地面燃放效果稳定。",
+        price: "RM 25",
+        overview: [
+          "Rainbow Fountain 主打多彩喷射效果，色彩层次丰富。",
+          "适合生日派对、家庭聚会与晚间小型活动开场。"
+        ]
+      }
+    };
+
+    function escapeAttr(val) {
+      return String(val ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/"/g, "&quot;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;");
+    }
+
+    function attachImageFallback(img, fallbackIcon) {
+      if (!img) return;
+      img.addEventListener("error", () => {
+        const currentSrc = img.getAttribute("src") || "";
+        if (!img.dataset.triedRoot && currentSrc.startsWith("images/")) {
+          img.dataset.triedRoot = "1";
+          img.src = currentSrc.replace(/^images\//, "");
+          return;
+        }
+        const span = document.createElement("span");
+        span.className = "media-fallback";
+        span.setAttribute("aria-hidden", "true");
+        span.textContent = fallbackIcon || "🎆";
+        img.replaceWith(span);
+      });
+    }
+
+    const catalog = (typeof PRODUCTS === "object" && PRODUCTS !== null) ? PRODUCTS : FALLBACK_PRODUCTS;
+    const entries = Object.entries(catalog);
+    const id = new URLSearchParams(location.search).get("id");
+    const activeKey = catalog[id] ? id : (entries[0] ? entries[0][0] : "p001");
+    const item = catalog[activeKey] || FALLBACK_PRODUCTS.p001;
+
+    document.title = `${item.name || activeKey} | KC MEDIA HQ`;
+
+    const visualEl = document.getElementById("pIcon");
+    const fallbackIcon = item.icon || "🎆";
+    if (item.image) {
+      visualEl.innerHTML = `<img src="${escapeAttr(item.image)}" alt="${escapeAttr(item.name || activeKey)}" />`;
+      attachImageFallback(visualEl.querySelector("img"), fallbackIcon);
+    } else {
+      visualEl.innerHTML = `<span class="media-fallback" aria-hidden="true">${fallbackIcon}</span>`;
+    }
+
+    document.getElementById("pName").textContent = item.name || activeKey;
+    document.getElementById("pDesc").textContent = item.desc || "";
+    document.getElementById("pPrice").textContent = item.price || "";
+
+    function getYouTubeId(url) {
+      if (!url) return "";
+      try {
+        const u = new URL(url.trim());
+        let ytId = "";
+
+        if (u.hostname.includes("youtu.be")) {
+          ytId = u.pathname.replace(/^\/+/, "").split("/")[0];
+        } else if (u.hostname.includes("youtube.com")) {
+          if (u.pathname.startsWith("/embed/")) {
+            ytId = u.pathname.split("/embed/")[1].split("/")[0];
+          } else if (u.pathname.startsWith("/shorts/")) {
+            ytId = u.pathname.split("/shorts/")[1].split("/")[0];
+          } else {
+            ytId = u.searchParams.get("v") || "";
+          }
+        }
+
+        return ytId.replace(/[^a-zA-Z0-9_-]/g, "");
+      } catch {
+        return "";
+      }
+    }
+
+    const videoSection = document.getElementById("videoSection");
+    const videoBox = document.getElementById("videoBox");
+    const videoFallbackWrap = document.getElementById("videoFallbackWrap");
+    const ytWatchLink = document.getElementById("ytWatchLink");
+    const ytSource = item.youtube || (item.video && item.video.includes("youtu") ? item.video : "");
+    const ytId = getYouTubeId(ytSource);
+
+    if (videoSection && videoBox) {
+      videoBox.innerHTML = "";
+      if (videoFallbackWrap) videoFallbackWrap.hidden = true;
+
+      if (ytId) {
+        const embedUrl = `https://www.youtube.com/embed/${encodeURIComponent(ytId)}?rel=0`;
+        videoBox.innerHTML = `
+          <iframe
+            src="${embedUrl}"
+            title="${escapeAttr(item.name || activeKey)} Demo Video"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+            referrerpolicy="strict-origin-when-cross-origin"
+            allowfullscreen
+            loading="lazy"
+          ></iframe>
+        `;
+        if (ytWatchLink && videoFallbackWrap) {
+          ytWatchLink.href = `https://www.youtube.com/watch?v=${encodeURIComponent(ytId)}`;
+          videoFallbackWrap.hidden = false;
+        }
+        videoSection.hidden = false;
+      } else if (item.video) {
+        videoBox.innerHTML = `
+          <video src="${escapeAttr(item.video)}" controls playsinline preload="metadata">
+            您的浏览器不支持播放视频。
+          </video>
+        `;
+        videoSection.hidden = false;
+      } else {
+        videoSection.hidden = true;
+      }
+    }
+
+    const overviewEl = document.getElementById("pOverview");
+    overviewEl.innerHTML = "";
+    (item.overview || []).forEach(paragraph => {
+      const p = document.createElement("p");
+      p.textContent = paragraph;
+      overviewEl.appendChild(p);
+    });
+
+    const text = `Hi, I would like to order ${item.name || activeKey} (${item.price || ""}).`;
+    document.getElementById("pWa").href = `https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(text)}`;
+
+    const relatedGrid = document.getElementById("relatedGrid");
+    entries
+      .filter(([key]) => key !== activeKey)
+      .slice(0, 8)
+      .forEach(([key, prod]) => {
+        const card = document.createElement("a");
+        card.className = "product-card";
+        card.href = `product.html?id=${encodeURIComponent(key)}`;
+        const prodIcon = prod.icon || "🎆";
+        const thumbHtml = prod.image
+          ? `<img src="${escapeAttr(prod.image)}" alt="${escapeAttr(prod.name || key)}" loading="lazy" />`
+          : `<span aria-hidden="true">${prodIcon}</span>`;
+
+        card.innerHTML = `
+          <div class="product-img">${thumbHtml}</div>
+          <div class="product-info">
+            <h3>${prod.name || key}</h3>
+            <p>${prod.desc || ""}</p>
+            <span class="price">${prod.price || ""}</span>
+          </div>
+        `;
+        attachImageFallback(card.querySelector("img"), prodIcon);
+        relatedGrid.appendChild(card);
+      });
+  </script>
+</body>
+</html>
